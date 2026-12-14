@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة بحث وتحليل يوتيوب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c13;--card:#131724;--line:#242b40;--tx:#eef1fa;--mu:#8791ad;--bl:#3b72ff;--gr:#1fbf75;--am:#f5a524;--rd:#ff5468}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;min-height:100vh}
+header{display:flex;gap:16px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:19px;font-weight:800;white-space:nowrap}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav button{background:none;border:0;color:var(--mu);padding:8px 14px;border-radius:10px;font-weight:600;white-space:nowrap}
+nav button.on{background:var(--card);color:var(--tx)}
+.wrap{max-width:1280px;margin:0 auto;padding:20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+input,select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+input[type=text],input[type=password]{flex:1;min-width:200px}
+input[type=checkbox]{accent-color:var(--bl)}
+button{cursor:pointer}
+button.pri{background:var(--bl);border-color:var(--bl);font-weight:600}
+:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.th img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#000}
+.bd{display:flex;gap:6px;align-items:center;margin:10px 0 6px}
+.b{background:#232a40;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.b.b2{background:var(--bl)}.b.g{background:var(--gr)}
+.sv{margin-inline-start:auto;border:0;background:none;font-size:20px;padding:0 4px;color:var(--am)}
+h3{font-size:15px;line-height:1.5;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mu{color:var(--mu);font-size:13px}
+.lk{display:inline-block;margin-top:6px;color:var(--mu);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.st b{display:block;font-size:24px}
+.chip{display:inline-block;background:#232a40;border-radius:999px;padding:4px 12px;margin:3px;cursor:pointer;font-size:13px;border:0;color:var(--tx)}
+.msg{color:var(--mu);padding:8px 0}
+.tab{display:none}.tab.on{display:block}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-bottom:16px}
+.row>img{width:min(420px,100%);border-radius:14px}
+.ck{list-style:none;padding:0}.ck li{padding:6px 0;border-bottom:1px solid var(--line)}
+.ok{color:var(--gr)}.no{color:var(--rd)}
+.verdict{font-size:18px;font-weight:800;margin:6px 0 14px}
+.kb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.kb ol{padding-inline-start:20px;line-height:2;color:var(--mu);margin:10px 0 14px}
+.kb a{color:var(--bl)}
+.kb[hidden]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>أداة يوتيوب</h1>
+  <nav id="nav">
+    <button data-t="research" class="on">ثامبنيلز ناجحة</button>
+    <button data-t="kw">كلمات مفتاحية</button>
+    <button data-t="chan">تحليل قناة</button>
+    <button data-t="vid">تحليل فيديو</button>
+    <button data-t="saved">المحفوظات</button>
+  </nav>
+  <button id="cfg">⚙ المفتاح</button>
+</header>
+
+<main class="wrap">
+<section class="kb" id="keybox">
+  <h2 style="font-size:18px">مفتاح YouTube API</h2>
+  <ol>
+    <li>افتح <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> وانشئ مشروع.</li>
+    <li>فعّل <b>YouTube Data API v3</b> من مكتبة الـ APIs.</li>
+    <li>من Credentials اعمل <b>API key</b> وانسخه هنا.</li>
+  </ol>
+  <p class="mu" style="margin-bottom:12px">المفتاح بيتحفظ على جهازك بس.</p>
+  <div class="bar"><input type="text" id="kin" placeholder="AIza..." autocomplete="off"><button class="pri" id="ksave">حفظ</button></div>
+</section>
+  <section class="tab on" id="research">
+    <div class="bar">
+      <input type="text" id="rq" placeholder="دوّر على ثامبنيل ناجح... مثلا: roblox horror">
+      <button class="pri" id="rgo">بحث</button>
+    </div>
+    <div class="bar">
+      <select id="rp"><option value="0">أي وقت</option><option value="7">آخر أسبوع</option><option value="30">آخر شهر</option><option value="90" selected>آخر 3 شهور</option><option value="180">آخر 6 شهور</option><option value="365">آخر سنة</option></select>
+      <select id="ro"><option value="relevance">الأكثر صلة</option><option value="viewCount">الأكثر مشاهدة</option><option value="date">الأحدث</option></select>
+      <select id="rl"><option value="">كل اللغات</option><option value="ar">عربي</option><option value="en">English</option></select>
+      <select id="rm"><option value="0">أي multiplier</option><option value="1.5">1.5x فأكتر</option><option value="2" selected>2x فأكتر</option><option value="3">3x فأكتر</option><option value="5">5x فأكتر</option></select>
+      <select id="rk"><option value="mult">ترتيب: الأعلى أداء</option><option value="vph">ترتيب: VPH</option><option value="views">ترتيب: المشاهدات</option><option value="at">ترتيب: الأحدث</option></select>
+      <label class="mu"><input type="checkbox" id="rh" checked> إخفاء الشورتس</label>
+    </div>
+    <p class="msg" id="rs">اكتب كلمة وادوس بحث. الرقم الأزرق (مثلا 3.3x) معناه إن الفيديو جاب مشاهدات أكتر من متوسط قناته بـ 3.3 مرة.</p>
+    <div class="grid" id="rg"></div>
+    <p style="text-align:center;margin-top:18px"><button id="rmore" hidden>تحميل المزيد</button></p>
+  </section>
+
+  <section class="tab" id="kw">
+    <div class="bar">
+      <input type="text" id="kq" placeholder="الكلمة المفتاحية...">
+      <select id="kl"><option value="">كل اللغات</option><option value="ar">عربي</option><option value="en">English</option></select>
+      <button class="pri" id="kgo">حلّل</button>
+    </div>
+    <div id="ko"><p class="msg">بتعرف الكلمة دي منافستها عالية ولا فيها فرصة لقنوات صغيرة.</p></div>
+  </section>
+
+  <section class="tab" id="chan">
+    <div class="bar">
+      <input type="text" id="cq" placeholder="رابط القناة أو @handle">
+      <button class="pri" id="cgo">حلّل القناة</button>
+    </div>
+    <div id="co"><p class="msg">هتشوف آخر 50 فيديو مترتبين من الأعلى أداء لقناة المنافس.</p></div>
+  </section>
+
+  <section class="tab" id="vid">
+    <div class="bar">
+      <input type="text" id="vq" placeholder="رابط الفيديو">
+      <button class="pri" id="vgo">حلّل الفيديو</button>
+    </div>
+    <div id="vo"><p class="msg">هتشوف التاجات والعنوان والوصف ونقاط السيو لأي فيديو.</p></div>
+  </section>
+
+  <section class="tab" id="saved">
+    <div class="bar"><button id="clr">مسح الكل</button></div>
+    <div class="grid" id="sg"></div>
+  </section>
+</main>
+
+
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let KEY=LS.get('yt_key',''),saved=LS.get('yt_saved',[]);const CACHE={},R={items:[],token:null};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e3?(n/1e3).toFixed(1).replace('.0','')+'K':''+Math.round(n);
+function ago(d){const s=(Date.now()-new Date(d))/1000;
+  for(const[t,u]of[[31536000,['سنة','سنتين','سنين']],[2592000,['شهر','شهرين','شهور']],[86400,['يوم','يومين','أيام']],[3600,['ساعة','ساعتين','ساعات']],[60,['دقيقة','دقيقتين','دقايق']]]){
+    const n=Math.floor(s/t);if(n>=1)return 'من '+(n==1?u[0]:n==2?u[1]:n<=10?n+' '+u[2]:n+' '+u[0])}return 'دلوقتي'}
+const dur=i=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(i||'')||[];return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)};
+
+async function api(p,q){
+  if(!KEY)throw Error('NOKEY');
+  const u=new URL('https://www.googleapis.com/youtube/v3/'+p);
+  for(const[k,v]of Object.entries(q))if(v!==''&&v!=null)u.searchParams.set(k,v);
+  u.searchParams.set('key',KEY);
+  const r=await fetch(u),j=await r.json();
+  if(!r.ok)throw Error(j.error?.errors?.[0]?.reason||j.error?.message||'error');
+  return j}
+const ERR={NOKEY:'حط الـ API Key الأول من زرار ⚙ المفتاح',quotaExceeded:'الكوتا اليومية خلصت، جرب بكرة أو استخدم مفتاح تاني',keyInvalid:'الـ API Key غلط',badRequest:'الـ API Key غلط أو الطلب مش صح',forbidden:'المفتاح مش مفعّل عليه YouTube Data API v3',accessNotConfigured:'فعّل YouTube Data API v3 على المشروع'};
+const errMsg=e=>ERR[e.message]||('حصلت مشكلة: '+e.message);
+
+async function enrich(ids){
+  const out=[];
+  for(let i=0;i<ids.length;i+=50){
+    const v=await api('videos',{part:'snippet,statistics,contentDetails',id:ids.slice(i,i+50).join(',')});
+    const c=await api('channels',{part:'statistics',id:[...new Set(v.items.map(x=>x.snippet.channelId))].join(',')});
+    const cm={};c.items.forEach(x=>cm[x.id]=x.statistics);
+    v.items.forEach(x=>{
+      const cs=cm[x.snippet.channelId]||{},views=+x.statistics.viewCount||0,avg=(+cs.viewCount||0)/(+cs.videoCount||1),h=Math.max((Date.now()-new Date(x.snippet.publishedAt))/36e5,1);
+      const o={id:x.id,title:x.snippet.title,ch:x.snippet.channelTitle,subs:cs.hiddenSubscriberCount?null:+cs.subscriberCount,views,likes:+x.statistics.likeCount||0,at:x.snippet.publishedAt,sec:dur(x.contentDetails.duration),mult:avg?views/avg:0,vph:views/h,tags:x.snippet.tags||[],desc:x.snippet.description||''};
+      CACHE[o.id]=o;out.push(o)})}
+  return out}
+
+const isSaved=id=>saved.some(v=>v.id==id);
+const card=v=>`<article class="vc"><a class="th" href="https://youtu.be/${v.id}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""></a>
+<div class="bd"><span class="b ${v.mult>=5?'g':v.mult>=2?'b2':''}">${v.mult.toFixed(1)}x</span><span class="b">${fmt(v.vph)} VPH</span><button class="sv" data-id="${v.id}" title="حفظ">${isSaved(v.id)?'★':'☆'}</button></div>
+<h3>${esc(v.title)}</h3><p class="mu">${esc(v.ch)}${v.subs!=null?' • '+fmt(v.subs)+' مشترك':''}</p><p class="mu">${fmt(v.views)} مشاهدة • ${ago(v.at)}</p>
+<a class="lk" href="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" target="_blank" rel="noopener">فتح الثامبنيل بحجم كامل</a></article>`;
+
+/* tabs + settings */
+$('#nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;$$('#nav button').forEach(b=>b.classList.toggle('on',b==e.target));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==t));if(t=='saved')drawSaved()};
+$('#cfg').onclick=()=>{$('#kin').value=KEY;$('#keybox').hidden=!$('#keybox').hidden};
+$('#ksave').onclick=()=>{KEY=$('#kin').value.trim();LS.set('yt_key',KEY);$('#keybox').hidden=!!KEY};
+$('#keybox').hidden=!!KEY;
+document.addEventListener('click',e=>{const b=e.target.closest('.sv');if(!b)return;const id=b.dataset.id;
+  saved=isSaved(id)?saved.filter(v=>v.id!=id):[...saved,CACHE[id]];LS.set('yt_saved',saved);
+  $$('.sv[data-id="'+id+'"]').forEach(x=>x.textContent=isSaved(id)?'★':'☆');if($('#saved').classList.contains('on'))drawSaved()});
+function drawSaved(){$('#sg').innerHTML=saved.length?saved.map(card).join(''):'<p class="msg">مفيش حاجة محفوظة لسه. دوس ☆ على أي فيديو.</p>'}
+$('#clr').onclick=()=>{if(saved.length&&confirm('تمسح كل المحفوظات؟')){saved=[];LS.set('yt_saved',saved);drawSaved()}};
+
+/* research */
+async function research(more){
+  const q=$('#rq').value.trim();if(!q)return;$('#rs').textContent='بدوّر...';
+  try{
+    const d=+$('#rp').value;
+    const s=await api('search',{part:'snippet',type:'video',q,maxResults:50,order:$('#ro').value,relevanceLanguage:$('#rl').value,publishedAfter:d?new Date(Date.now()-d*864e5).toISOString():'',pageToken:more?R.token:''});
+    R.token=s.nextPageToken||null;
+    const it=await enrich(s.items.map(x=>x.id.videoId));
+    R.items=more?R.items.concat(it):it;drawResearch()
+  }catch(e){$('#rs').textContent=errMsg(e)}}
+function drawResearch(){
+  const mm=+$('#rm').value,hs=$('#rh').checked,k=$('#rk').value;
+  const a=R.items.filter(v=>v.mult>=mm&&(!hs||v.sec>180)).sort((x,y)=>k=='at'?new Date(y.at)-new Date(x.at):y[k]-x[k]);
+  $('#rs').textContent=a.length?a.length+' نتيجة':'مفيش نتايج بالفلاتر دي، قلل الـ multiplier أو غيّر الفترة';
+  $('#rg').innerHTML=a.map(card).join('');$('#rmore').hidden=!R.token}
+$('#rgo').onclick=()=>research(false);$('#rmore').onclick=()=>research(true);
+$('#rq').onkeydown=e=>e.key=='Enter'&&research(false);
+['rm','rh','rk'].forEach(i=>$('#'+i).onchange=drawResearch);
+
+/* keywords */
+async function kw(){
+  const q=$('#kq').value.trim();if(!q)return;const o=$('#ko');o.innerHTML='<p class="msg">بحلّل...</p>';
+  try{
+    const s=await api('search',{part:'snippet',type:'video',q,maxResults:50,relevanceLanguage:$('#kl').value});
+    const it=await enrich(s.items.map(x=>x.id.videoId));if(!it.length)throw Error('مفيش نتايج');
+    const vs=it.map(v=>v.views).sort((a,b)=>a-b),avg=vs.reduce((a,b)=>a+b,0)/vs.length,med=vs[Math.floor(vs.length/2)];
+    const small=it.filter(v=>v.subs!=null&&v.subs<20000&&v.views>5000).length,big=Math.round(it.filter(v=>v.subs>=100000).length/it.length*100);
+    const share=small/it.length,vd=share>=.25?['فرصة قوية: قنوات صغيرة بتنجح هنا','var(--gr)']:share>=.1?['فرصة متوسطة','var(--am)']:['منافسة عالية: أغلب النتايج لقنوات كبيرة','var(--rd)'];
+    const tf={};it.forEach(v=>v.tags.forEach(t=>{t=t.toLowerCase();tf[t]=(tf[t]||0)+1}));
+    const tags=Object.entries(tf).sort((a,b)=>b[1]-a[1]).slice(0,20).map(x=>x[0]);
+    o.innerHTML=`<p class="verdict" style="color:${vd[1]}">${vd[0]}</p>
+<div class="stats"><div class="st"><b>${fmt(avg)}</b><span class="mu">متوسط المشاهدات</span></div><div class="st"><b>${fmt(med)}</b><span class="mu">الوسيط</span></div><div class="st"><b>${small}</b><span class="mu">فيديو ناجح لقناة أقل من 20K</span></div><div class="st"><b>${big}%</b><span class="mu">من قنوات فوق 100K</span></div></div>
+<h3 style="margin-bottom:6px">كلمات مرتبطة (دوس للبحث عنها)</h3><div style="margin-bottom:18px">${tags.map(t=>`<button class="chip" data-q="${esc(t)}">${esc(t)}</button>`).join('')||'<span class="mu">مفيش تاجات</span>'}</div>
+<h3 style="margin-bottom:10px">أقوى الفيديوهات</h3><div class="grid">${it.sort((a,b)=>b.mult-a.mult).slice(0,8).map(card).join('')}</div>`
+  }catch(e){o.innerHTML='<p class="msg">'+errMsg(e)+'</p>'}}
+$('#kgo').onclick=kw;$('#kq').onkeydown=e=>e.key=='Enter'&&kw();
+$('#ko').onclick=e=>{const q=e.target.dataset?.q;if(!q)return;$('#rq').value=q;$('#nav button[data-t=research]').click();research(false)};
+
+/* channel */
+async function chan(){
+  const raw=$('#cq').value.trim();if(!raw)return;const o=$('#co');o.innerHTML='<p class="msg">بحمّل...</p>';
+  try{
+    const id=raw.match(/channel\/(UC[\w-]{22})/)||raw.match(/^(UC[\w-]{22})$/),h=raw.match(/@[\w.\-%]+/);
+    const c=await api('channels',{part:'snippet,statistics,contentDetails',...(id?{id:id[1]}:{forHandle:h?h[0]:'@'+raw.replace(/^@/,'')})});
+    const ch=c.items?.[0];if(!ch)throw Error('القناة مش موجودة');
+    const p=await api('playlistItems',{part:'contentDetails',playlistId:ch.contentDetails.relatedPlaylists.uploads,maxResults:50});
+    const it=await enrich(p.items.map(x=>x.contentDetails.videoId));
+    const old=it.filter(v=>Date.now()-new Date(v.at)>6048e5),base=old.length?old:it,avg=base.reduce((s,v)=>s+v.views,0)/(base.length||1)||1;
+    const ts=it.map(v=>+new Date(v.at)),wk=Math.max((Math.max(...ts)-Math.min(...ts))/6048e5,1);
+    it.forEach(v=>v.mult=v.views/avg);it.sort((a,b)=>b.mult-a.mult);
+    const st=ch.statistics;
+    o.innerHTML=`<div class="row" style="align-items:center"><img src="${esc(ch.snippet.thumbnails.default.url)}" style="width:72px;border-radius:50%" alt=""><div><h2 style="font-size:20px">${esc(ch.snippet.title)}</h2><p class="mu">${esc(ch.snippet.customUrl||'')}</p></div></div>
+<div class="stats"><div class="st"><b>${st.hiddenSubscriberCount?'مخفي':fmt(+st.subscriberCount)}</b><span class="mu">مشترك</span></div><div class="st"><b>${fmt(+st.viewCount)}</b><span class="mu">مشاهدات القناة</span></div><div class="st"><b>${fmt(avg)}</b><span class="mu">متوسط مشاهدات آخر ${it.length} فيديو</span></div><div class="st"><b>${(it.length/wk).toFixed(1)}</b><span class="mu">فيديو في الأسبوع</span></div></div>
+<div class="grid">${it.map(card).join('')}</div>`
+  }catch(e){o.innerHTML='<p class="msg">'+errMsg(e)+'</p>'}}
+$('#cgo').onclick=chan;$('#cq').onkeydown=e=>e.key=='Enter'&&chan();
+
+/* video */
+async function vid(){
+  const m=$('#vq').value.trim().match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})|^([\w-]{11})$/),o=$('#vo');
+  if(!m){o.innerHTML='<p class="msg">الرابط مش مفهوم</p>';return}
+  o.innerHTML='<p class="msg">بحلّل...</p>';
+  try{
+    const[v]=await enrich([m[1]||m[2]]);if(!v)throw Error('الفيديو مش موجود');
+    const first=v.desc.slice(0,150).toLowerCase(),words=v.title.toLowerCase().split(/\s+/).filter(w=>w.length>3);
+    const ck=[['طول العنوان بين 30 و70 حرف ('+v.title.length+')',v.title.length>=30&&v.title.length<=70],['عدد التاجات 8 أو أكتر ('+v.tags.length+')',v.tags.length>=8],['الوصف 250 حرف أو أكتر ('+v.desc.length+')',v.desc.length>=250],['أول سطرين في الوصف فيهم كلمة من العنوان',words.some(w=>first.includes(w))],['فيه هاشتاجات في الوصف أو العنوان',/#\S/.test(v.desc+v.title)]];
+    const sc=Math.round(ck.filter(x=>x[1]).length/ck.length*100);
+    o.innerHTML=`<div class="row"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'" alt=""><div style="flex:1;min-width:260px"><h2 style="font-size:19px;line-height:1.5">${esc(v.title)}</h2><p class="mu">${esc(v.ch)} • ${ago(v.at)}</p>
+<div class="stats" style="margin-top:12px"><div class="st"><b>${fmt(v.views)}</b><span class="mu">مشاهدة</span></div><div class="st"><b>${v.mult.toFixed(1)}x</b><span class="mu">مقارنة بمتوسط القناة</span></div><div class="st"><b>${fmt(v.vph)}</b><span class="mu">مشاهدة/ساعة</span></div><div class="st"><b>${sc}/100</b><span class="mu">نقاط السيو</span></div></div></div></div>
+<ul class="ck">${ck.map(x=>`<li class="${x[1]?'ok':'no'}">${x[1]?'✔':'✘'} ${x[0]}</li>`).join('')}</ul>
+<h3 style="margin:16px 0 6px">التاجات</h3><div>${v.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')||'<span class="mu">الفيديو من غير تاجات</span>'}</div>
+${v.tags.length?'<p style="margin-top:10px"><button id="cpt">نسخ التاجات</button></p>':''}`;
+    const b=$('#cpt');if(b)b.onclick=()=>navigator.clipboard.writeText(v.tags.join(', ')).then(()=>b.textContent='اتنسخت ✔')
+  }catch(e){o.innerHTML='<p class="msg">'+errMsg(e)+'</p>'}}
+$('#vgo').onclick=vid;$('#vq').onkeydown=e=>e.key=='Enter'&&vid();
+</script>
+</body>
+</html>
