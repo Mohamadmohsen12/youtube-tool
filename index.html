@@ -191,7 +191,7 @@ function drawResearch(){
   $('#rs').textContent=a.length?a.length+' نتيجة':'مفيش نتايج بالفلاتر دي، قلل الـ multiplier أو غيّر الفترة';
   $('#rg').innerHTML=a.map(card).join('');$('#rmore').hidden=!R.token}
 $('#rgo').onclick=()=>research(false);$('#rmore').onclick=()=>research(true);
-$('#rq').onkeydown=e=>e.key=='Enter'&&research(false);
+$('#rq').addEventListener('keydown',e=>{if(e.key==='Enter')research(false)});
 ['rm','rh','rk'].forEach(i=>$('#'+i).onchange=drawResearch);
 
 /* keywords */
@@ -210,7 +210,7 @@ async function kw(){
 <h3 style="margin-bottom:6px">كلمات مرتبطة (دوس للبحث عنها)</h3><div style="margin-bottom:18px">${tags.map(t=>`<button class="chip" data-q="${esc(t)}">${esc(t)}</button>`).join('')||'<span class="mu">مفيش تاجات</span>'}</div>
 <h3 style="margin-bottom:10px">أقوى الفيديوهات</h3><div class="grid">${it.sort((a,b)=>b.mult-a.mult).slice(0,8).map(card).join('')}</div>`
   }catch(e){o.innerHTML='<p class="msg">'+errMsg(e)+'</p>'}}
-$('#kgo').onclick=kw;$('#kq').onkeydown=e=>e.key=='Enter'&&kw();
+$('#kgo').onclick=kw;$('#kq').addEventListener('keydown',e=>{if(e.key==='Enter')kw()});
 $('#ko').onclick=e=>{const q=e.target.dataset?.q;if(!q)return;$('#rq').value=q;$('#nav button[data-t=research]').click();research(false)};
 
 /* channel */
@@ -230,7 +230,7 @@ async function chan(){
 <div class="stats"><div class="st"><b>${st.hiddenSubscriberCount?'مخفي':fmt(+st.subscriberCount)}</b><span class="mu">مشترك</span></div><div class="st"><b>${fmt(+st.viewCount)}</b><span class="mu">مشاهدات القناة</span></div><div class="st"><b>${fmt(avg)}</b><span class="mu">متوسط مشاهدات آخر ${it.length} فيديو</span></div><div class="st"><b>${(it.length/wk).toFixed(1)}</b><span class="mu">فيديو في الأسبوع</span></div></div>
 <div class="grid">${it.map(card).join('')}</div>`
   }catch(e){o.innerHTML='<p class="msg">'+errMsg(e)+'</p>'}}
-$('#cgo').onclick=chan;$('#cq').onkeydown=e=>e.key=='Enter'&&chan();
+$('#cgo').onclick=chan;$('#cq').addEventListener('keydown',e=>{if(e.key==='Enter')chan()});
 
 /* video */
 async function vid(){
@@ -249,7 +249,7 @@ async function vid(){
 ${v.tags.length?'<p style="margin-top:10px"><button id="cpt">نسخ التاجات</button></p>':''}`;
     const b=$('#cpt');if(b)b.onclick=()=>navigator.clipboard.writeText(v.tags.join(', ')).then(()=>b.textContent='اتنسخت ✔')
   }catch(e){o.innerHTML='<p class="msg">'+errMsg(e)+'</p>'}}
-$('#vgo').onclick=vid;$('#vq').onkeydown=e=>e.key=='Enter'&&vid();
+$('#vgo').onclick=vid;$('#vq').addEventListener('keydown',e=>{if(e.key==='Enter')vid()});
 </script>
 </body>
 </html>
